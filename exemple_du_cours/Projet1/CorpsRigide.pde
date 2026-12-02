@@ -21,6 +21,8 @@ class CorpsRigide{
   float Largeur;
   float Hauteur;
   
+  VolumeEnglobant volume;
+  
   CorpsRigide(Vecteur3D CentreGeometrique , float demiLongueur, float demiLargeur, float demiHauteur, float mass, int type, Vecteur3D impulse)
   {
     omega = new Vecteur3D(0,0,0);
@@ -97,6 +99,8 @@ class CorpsRigide{
     Vecteur3D r = CentreGeometrique.GetSubstract(gravityCenter);
     Vecteur3D impulsionAngulaire = r.ProdVectoriel(impulse.GetMultiply(mass));
     omega = torqueManager.CurrentJ.InvMat().Mv(impulsionAngulaire);
+    
+    volume = new VolumeEnglobant(this);
   }
   
   
