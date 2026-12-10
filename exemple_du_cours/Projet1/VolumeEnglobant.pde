@@ -1,27 +1,18 @@
 class VolumeEnglobant{
-  Vecteur3D center;
+  CorpsRigide corps; 
   float range;
   
   VolumeEnglobant(CorpsRigide corps){
-    this.center = corps.GeometricalCenter;
-    if(corps.Longueur > corps.Largeur){
-      if(corps.Longueur > corps.Hauteur){
-        this.range = corps.Longueur;
-      }
-      else{
-        this.range = corps.Hauteur;
-      }
-    }
-    else if(corps.Largeur > corps.Hauteur){
-      this.range = corps.Largeur;
-    }
-    else{
-      this.range = corps.Hauteur;
-    }
+    this.corps = corps;
+    this.range = sqrt(corps.Longueur*corps.Longueur + corps.Largeur*corps.Largeur + corps.Hauteur*corps.Hauteur) / 2;
+  }
+  
+  Vecteur3D Centre(){
+    return corps.GeometricalCenter;
   }
   
   boolean DetectCollision(VolumeEnglobant other){
-    if(other.center.GetSubstract(center).Norme() < range+other.range) return (true);
+    if(other.Centre().GetSubstract(Centre()).Norme() < range+other.range) return (true);
     else return(false);
   }
 }

@@ -185,6 +185,12 @@ void draw() {
      break;
    }
   }
+  
+  OcTree arbre = new OcTree(bullets, new Vecteur3D(0, 0, -600), new Vecteur3D(width, height, 600), 0);
+  ArrayList<CorpsRigide[]> paires = new ArrayList<CorpsRigide[]>();
+  arbre.DetectCollision(paires);
+  arbre.Display();
+  
   if (essais <= 0 && bullets.size() <= 0) {
     gameOver = true;
     aNettoyer = true;

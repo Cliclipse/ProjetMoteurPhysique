@@ -60,6 +60,7 @@ class Particule {
   void display() {
     pushMatrix();
     translate(Position.x, Position.y, Position.z);
+    noStroke();
     fill(couleur);
     sphere(rayon);
     popMatrix();
