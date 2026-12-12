@@ -1,6 +1,9 @@
 ArrayList<CorpsRigide> bullets;
 Particule target;
 Particule player;
+CorpsRigide ground;
+
+
 int bulletType = 0;
 float dt; // duree de la frame
 int timeLastFrame; //temps actuel
@@ -30,10 +33,22 @@ void setup() {
   lancerTests();
   size(1280, 720, P3D);
   noStroke();
+  
+  //creation des objets de la scene
   bullets = new ArrayList<CorpsRigide>();
   player = new Particule(10.0, new Vecteur3D(width*0.5,height*0.5,0), new Vecteur3D(0,0,0));
   player.rayon = rayonType();
   player.couleur = couleurs[bulletType];
+  
+  Vecteur3D vecteurNul = new Vecteur3D(0 , 0, 0 );
+  //CorpsRigide ground = new CorpsRigide(vecteurNul,30,15,15,0, 0 , vecteurNul);
+
+  
+  
+  //creation des objets de la scene
+
+  
+  
   nouvelleCible();
   timeLastFrame = millis();
   background(102);
