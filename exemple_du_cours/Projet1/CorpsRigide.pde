@@ -164,11 +164,11 @@ class CorpsRigide{
   ArrayList<Plan> GetPlans()
   {
     ArrayList<Plan> result = new ArrayList();
-    result.add(new Plan(ElemDeMasse.get(1).Position, ElemDeMasse.get(2).Position.GetSubstract(ElemDeMasse.get(1).Position).ProdVectoriel(ElemDeMasse.get(3).Position.GetSubstract(ElemDeMasse.get(1).Position))));
+    result.add(new Plan(ElemDeMasse.get(1).Position, ElemDeMasse.get(3).Position.GetSubstract(ElemDeMasse.get(1).Position).ProdVectoriel(ElemDeMasse.get(2).Position.GetSubstract(ElemDeMasse.get(1).Position))));
     result.add(new Plan(ElemDeMasse.get(1).Position, ElemDeMasse.get(2).Position.GetSubstract(ElemDeMasse.get(1).Position).ProdVectoriel(ElemDeMasse.get(5).Position.GetSubstract(ElemDeMasse.get(1).Position))));
     result.add(new Plan(ElemDeMasse.get(5).Position, ElemDeMasse.get(6).Position.GetSubstract(ElemDeMasse.get(5).Position).ProdVectoriel(ElemDeMasse.get(7).Position.GetSubstract(ElemDeMasse.get(5).Position))));
-    result.add(new Plan(ElemDeMasse.get(3).Position, ElemDeMasse.get(4).Position.GetSubstract(ElemDeMasse.get(3).Position).ProdVectoriel(ElemDeMasse.get(7).Position.GetSubstract(ElemDeMasse.get(3).Position))));
-    result.add(new Plan(ElemDeMasse.get(1).Position, ElemDeMasse.get(3).Position.GetSubstract(ElemDeMasse.get(1).Position).ProdVectoriel(ElemDeMasse.get(5).Position.GetSubstract(ElemDeMasse.get(1).Position))));
+    result.add(new Plan(ElemDeMasse.get(3).Position, ElemDeMasse.get(7).Position.GetSubstract(ElemDeMasse.get(3).Position).ProdVectoriel(ElemDeMasse.get(4).Position.GetSubstract(ElemDeMasse.get(3).Position))));
+    result.add(new Plan(ElemDeMasse.get(1).Position, ElemDeMasse.get(5).Position.GetSubstract(ElemDeMasse.get(1).Position).ProdVectoriel(ElemDeMasse.get(3).Position.GetSubstract(ElemDeMasse.get(1).Position))));
     result.add(new Plan(ElemDeMasse.get(2).Position, ElemDeMasse.get(4).Position.GetSubstract(ElemDeMasse.get(2).Position).ProdVectoriel(ElemDeMasse.get(6).Position.GetSubstract(ElemDeMasse.get(2).Position))));
     return(result);
   }
