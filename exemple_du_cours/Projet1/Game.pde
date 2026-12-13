@@ -17,7 +17,6 @@ int bulletType = 0;
 float damping = 0.99;
 int essaisMax = 10;
 float vxCible, vyCible; // vitesse de la cible (px/s)
-float gravity = 9.8;
 
 
 //Variables de fonctionnement
@@ -70,7 +69,7 @@ void mousePressed() {
     v0.Multiply(coefVitesse);
     Vecteur3D pos0 = new Vecteur3D(player.Position.x,player.Position.y,player.Position.z);
     float masse = 10.0;
-    Vecteur3D force = new Vecteur3D(0,gravity,0);
+    Vecteur3D force = new Vecteur3D(0,gravityValue,0);
     force.Multiply(masse);
     CorpsRigide corps = new CorpsRigide(pos0,30.,15.,15.,masse,bulletType, v0);
     for(int i = 0; i<10; i++){

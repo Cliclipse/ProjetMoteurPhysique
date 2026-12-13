@@ -29,7 +29,20 @@ class CorpsRigide{
      this.isStatic = isStatic;
     }
 
+  CorpsRigide(Vecteur3D CentreGeometrique, float demiLongueur, float demiLargeur, float demiHauteur,float mass, int type, Vecteur3D impulse, boolean isStatic, float angle) {
+  this(CentreGeometrique, demiLongueur, demiLargeur, demiHauteur, mass, type, impulse, isStatic);
+  Rotation = new Quaternion(cos(angle/2), 0, 0, sin(angle/2));
   
+    for (int i = 0; i < 9; i++) {
+    ElemDeMasse.get(i).setGlobalPositionWithLocal();
+  }
+  Vecteur3D newCentreGeo = new Vecteur3D(0, 0, 0);
+  for (int i = 1; i < 9; i++) {
+    newCentreGeo.Add(ElemDeMasse.get(i).Position);
+  }
+  GeometricalCenter = newCentreGeo.GetDivide(8);
+  
+}
   
   CorpsRigide(Vecteur3D CentreGeometrique , float demiLongueur, float demiLargeur, float demiHauteur, float mass, int type, Vecteur3D impulse)
   {
