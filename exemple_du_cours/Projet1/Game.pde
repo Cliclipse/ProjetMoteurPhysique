@@ -97,7 +97,7 @@ void keyPressed() {
     essais = essaisMax;
     gameOver = false;
     bullets.clear();
-    nouvelleCible();
+    ResetLevelSystem();
     aNettoyer = true;
   }
 }

@@ -1,4 +1,5 @@
 int rapportPixelMetre = 30; // arbitraire
+float gravityValue = 9.81;
 
 
 abstract class ForceManager{
@@ -32,7 +33,6 @@ class particuleForceRegistry{
 }
 
 class ParticuleGravity extends ForceManager{
-  float gravityValue = 9.81;
   Vecteur3D gravity = new Vecteur3D(0, gravityValue * rapportPixelMetre, 0);  
   
   

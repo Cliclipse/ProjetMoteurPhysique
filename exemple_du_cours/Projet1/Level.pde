@@ -52,27 +52,30 @@ class Level{
     
      obstacles.add(barrierhaute);
      obstacles.add(barrierbasse);
+     
+     //Autres trucs 
+     gravityValue = 9.81;
 
     }
     
     public void createLevel2(){
      //Point de tir
-      shootingPosition = new Vecteur3D(width*0.2, height*0.5, 0);
+      shootingPosition = new Vecteur3D(width*0.4, height*0.4, 0);
       
      //Cible
-     targetPosition = new Vecteur3D(width*0.9, height*0.45, 0);  //Width et height c'est la taille de la fenêtre
+     targetPosition = new Vecteur3D(width*0.65, height*0.65, 0);  //Width et height c'est la taille de la fenêtre
      isMoving = false;
 
      //Obstacles
-     Vecteur3D poshaute = new Vecteur3D(width*0.5 + 150, height*0.3, 0);
-     CorpsRigide barrierhaute = new CorpsRigide(poshaute, 30f, 100f, 15f, 0f, 0, new Vecteur3D(0,0,0));
-     
-     Vecteur3D posbasse= new Vecteur3D(width*0.5 + 150, height*0.7, 0);
-     CorpsRigide barrierbasse = new CorpsRigide(posbasse, 30f, 100f, 15f, 0f, 0, new Vecteur3D(0,0,0));
-
+     Vecteur3D pos = new Vecteur3D(width*0.5, height * 0.50, 0);
+     CorpsRigide barrier = new CorpsRigide(pos, 30f, 150f, 15f, 0f, 0, new Vecteur3D(0,0,0));
     
-     obstacles.add(barrierhaute);
-     obstacles.add(barrierbasse);
+    
+     obstacles.add(barrier);
+     
+     //Autres trucs 
+     gravityValue = 25;
+
 
     }
     
