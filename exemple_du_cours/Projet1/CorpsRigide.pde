@@ -7,6 +7,7 @@ class CorpsRigide{
   Vecteur3D GeometricalCenter;
   //float theta;
   Vecteur3D omega;
+  boolean isStatic = false;
   
   // Gère l'état de la rota
   Quaternion Rotation;
@@ -22,6 +23,13 @@ class CorpsRigide{
   float Hauteur;
   
   VolumeEnglobant volume;
+  
+   CorpsRigide(Vecteur3D CentreGeometrique , float demiLongueur, float demiLargeur, float demiHauteur, float mass, int type, Vecteur3D impulse, boolean isStatic){
+     this(CentreGeometrique , demiLongueur,  demiLargeur,  demiHauteur,  mass,  type, impulse);
+     this.isStatic = isStatic;
+    }
+
+  
   
   CorpsRigide(Vecteur3D CentreGeometrique , float demiLongueur, float demiLargeur, float demiHauteur, float mass, int type, Vecteur3D impulse)
   {
@@ -142,7 +150,8 @@ class CorpsRigide{
   
   //Met à jour l'état du corps rigide à partir des forces et torques appliquées
   void Update(float dt){
-    Vecteur3D alpha = torqueManager.CurrentJ.InvMat().vM(torqueManager.CurrentTorque);
+    if (!isStatic){
+     Vecteur3D alpha = torqueManager.CurrentJ.InvMat().vM(torqueManager.CurrentTorque);
     //torqueManager.ResetJ();
     torqueManager.ResetTorque();
     forceRegistry.UpdateForces(dt);
@@ -159,6 +168,8 @@ class CorpsRigide{
     //newCentreGeo.Substract(ElemDeMasse.get(9).Position);
     newCentreGeo.Substract(ElemDeMasse.get(0).Position);
     GeometricalCenter = newCentreGeo.GetDivide(8);
+    }
+
   }
   
   ArrayList<Plan> GetPlans()

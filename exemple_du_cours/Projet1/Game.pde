@@ -138,6 +138,8 @@ void afficherHUD() {
   textSize(16);
   text("Score : " + score, width-260, 35);
   text("Essais restants : " + essais, width-260, 60);
+
+
   if(afficherFrame){
     text("Durée frame : " + nf(dt * 1000, 0, 1) + " ms", width-260, 85);
   }
@@ -149,7 +151,10 @@ void afficherHUD() {
     text("Score : " + score + "  -  R pour rejouer", width/2, height/2 + 60);
     textAlign(LEFT);
   }
-
+  
+  
+  textSize(40);
+  text("Gravity Scale : " + gravityValue, width*0.4, 60);
 }
 
 void dessinerSol(){
@@ -209,9 +214,16 @@ void draw() {
    }
   }
   
-  OcTree arbre = new OcTree(bullets, new Vecteur3D(0, 0, -500), new Vecteur3D(width, height, 1200), 0);
+  
+  
+  OcTree arbre = new OcTree(Fusion(bullets , level.obstacles), new Vecteur3D(0, 0, -500), new Vecteur3D(width, height, 1200), 0);
   ArrayList<CorpsRigide[]> paires = new ArrayList<CorpsRigide[]>();
   arbre.DetectCollision(paires);
+  
+  for (CorpsRigide[] p : paires) {
+    contactManager.Resoudre(contactManager.BoxBoxContact(p[0], p[1]), dt);
+    contactManager.Resoudre(contactManager.BoxBoxContact(p[1], p[0]), dt);
+  }
   arbre.Display();
   
   if (essais <= 0 && bullets.size() <= 0) {
@@ -259,4 +271,10 @@ void CreateLevel(){
     
     
     nouvelleCible();
+}
+
+ArrayList<CorpsRigide> Fusion(ArrayList<CorpsRigide> a, ArrayList<CorpsRigide> b) {
+  ArrayList<CorpsRigide> res = new ArrayList<CorpsRigide>(a);  // copie des références de a
+  res.addAll(b);                                               // ajoute les références de b
+  return res;
 }

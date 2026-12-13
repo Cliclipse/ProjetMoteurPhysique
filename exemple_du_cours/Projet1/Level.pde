@@ -44,10 +44,10 @@ class Level{
 
      //Obstacles
      Vecteur3D poshaute = new Vecteur3D(width*0.5 + 150, height*0.3, 0);
-     CorpsRigide barrierhaute = new CorpsRigide(poshaute, 30f, 100f, 15f, 0f, 0, new Vecteur3D(0,0,0));
+     CorpsRigide barrierhaute = new CorpsRigide(poshaute, 30f, 100f, 15f, 100f, 100, new Vecteur3D(0,0,0), true);
      
      Vecteur3D posbasse= new Vecteur3D(width*0.5 + 150, height*0.7, 0);
-     CorpsRigide barrierbasse = new CorpsRigide(posbasse, 30f, 100f, 15f, 0f, 0, new Vecteur3D(0,0,0));
+     CorpsRigide barrierbasse = new CorpsRigide(posbasse, 30f, 100f, 15f, 100f, 100, new Vecteur3D(0,0,0), true);
 
     
      obstacles.add(barrierhaute);
@@ -68,15 +68,13 @@ class Level{
 
      //Obstacles
      Vecteur3D pos = new Vecteur3D(width*0.5, height * 0.50, 0);
-     CorpsRigide barrier = new CorpsRigide(pos, 30f, 150f, 15f, 0f, 0, new Vecteur3D(0,0,0));
+     CorpsRigide barrier = new CorpsRigide(pos, 30f, 150f, 15f, 100f, 0, new Vecteur3D(0,0,0), true);
     
     
      obstacles.add(barrier);
      
      //Autres trucs 
      gravityValue = 25;
-
-
     }
     
     
