@@ -32,7 +32,8 @@ class particuleForceRegistry{
 }
 
 class ParticuleGravity extends ForceManager{
-  Vecteur3D gravity = new Vecteur3D(0, 9.81 * rapportPixelMetre, 0);  
+  float gravityValue = 9.81;
+  Vecteur3D gravity = new Vecteur3D(0, gravityValue * rapportPixelMetre, 0);  
   
   
   void updateforce(Particule particule, float duration){

@@ -28,6 +28,7 @@ boolean aNettoyer = true;
 boolean afficherFrame = false;
 int score = 0;
 int essais = essaisMax;
+int currentLevel = 1;
 
 
 color[] couleurs = {
@@ -48,12 +49,13 @@ void setup() {
   lancerTests();
   size(1280, 720, P3D);
   noStroke();
-  
-  CreateSceneObject();
-  CreateLevel();
-  
   timeLastFrame = millis();
   background(102);
+
+  
+  CreateSceneObject();
+  ResetLevelSystem();
+
   ui = new UI(this);
   ui.setupUI();
 }
@@ -101,28 +103,30 @@ void keyPressed() {
 }
 
 void nouvelleCible() {
-  Vecteur3D pos;
-  do {
-    pos = new Vecteur3D(random(40, width-40), random(40, height-40), 0);
-    pos.Substract(player.Position);
-    } while (pos.Norme() < 150);
-  pos.Add(player.Position);
-  target = new Particule(1.0, pos, new Vecteur3D(0,0,0));
+  // la cible apparaît sur la position de tir du level
+  Vecteur3D pos = new Vecteur3D(level.targetPosition.x, level.targetPosition.y, 0);
+  target = new Particule(1.0, pos, new Vecteur3D(0, 0, 0));
 
-  // rayon et vitesse de la cible dépendent du score
   target.rayon = max(8, 20 - score/300);
-  float vitesse = 40 + score * 0.1;
-  float angle = random(TWO_PI);
-  vxCible = cos(angle) * vitesse;
-  vyCible = sin(angle) * vitesse;
-  target.couleur = color(127,0,0);
+  target.couleur = color(127, 0, 0);
+
+  if (level.isMoving) {
+    float vitesse = 40 + score * 0.1;
+    float angle = random(TWO_PI);
+    vxCible = cos(angle) * vitesse;
+    vyCible = sin(angle) * vitesse;
+  } else {
+    vxCible = 0;
+    vyCible = 0;
+  }
 }
 
 void cibleTouchee() {
+  currentLevel++;
   score += 100;
   essais = essaisMax;
   bullets.clear();
-  nouvelleCible();
+  CreateLevel();
   aNettoyer = true;
 }
 
@@ -180,8 +184,6 @@ void draw() {
 
   level.Display();
 
-  player.Position.x = width*0.5;
-  player.Position.y = height*0.5;
   player.display();
   target.display();
 
@@ -227,6 +229,14 @@ void draw() {
 
 
 
+
+
+  void ResetLevelSystem(){
+      currentLevel = 1;
+      CreateLevel();
+  }
+
+
  //creation des objets de la scene
 void CreateSceneObject(){
    bullets = new ArrayList<CorpsRigide>();
@@ -240,12 +250,13 @@ void CreateSceneObject(){
 
 //Crea de qui est lié au level
 void CreateLevel(){
+     level = new Level(currentLevel);
+  
     print("creation du level\n");
-    player = new Particule(10.0, new Vecteur3D(width*0.5,height*0.5,0), new Vecteur3D(0,0,0));  
+    player = new Particule(10.0, level.shootingPosition, new Vecteur3D(0,0,0));  
     player.rayon = rayonType();
     player.couleur = couleurs[bulletType];
     
-    level = new Level(1);
     
     nouvelleCible();
 }
