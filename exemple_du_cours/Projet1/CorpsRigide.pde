@@ -3,7 +3,7 @@ class CorpsRigide{
   Vecteur3D gravityCenter;
   ArrayList<Particule> ElemDeMasse;
   int nbElemMasse;
-  float masseTotale;
+  float inverseMasse;
   Vecteur3D GeometricalCenter;
   //float theta;
   Vecteur3D omega;
@@ -101,8 +101,18 @@ class CorpsRigide{
     omega = torqueManager.CurrentJ.InvMat().Mv(impulsionAngulaire);
     
     volume = new VolumeEnglobant(this);
+    inverseMasse = 1 / mass;
   }
-  
+
+  Matrix3 JinvMonde(){
+    Matrix3 R = Rotation.GetMatrix3WithQuaternion();
+    return R.GetProduct(torqueManager.CurrentJ.InvMat()).GetProduct(R.Transpose());
+  }
+
+  void Deplacer(Vecteur3D d){
+    gravityCenter.Add(d);
+    Update(0);
+  }
   
   void Display(){
     pushMatrix();

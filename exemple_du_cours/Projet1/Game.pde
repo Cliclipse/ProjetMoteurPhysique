@@ -1,7 +1,9 @@
 ArrayList<CorpsRigide> bullets;
 Particule target;
 Particule player;
-CorpsRigide ground;
+//CorpsRigide ground;
+Plan sol;
+ContactManager contactManager;
 
 
 int bulletType = 0;
@@ -13,7 +15,8 @@ float gravity = 9.8;
 float vxCible, vyCible; // vitesse de la cible (px/s)
 
 int score = 0;
-int essais = 3;
+int essaisMax = 10;
+int essais = essaisMax;
 boolean gameOver = false;
 boolean aNettoyer = true;
 boolean afficherFrame = false;
@@ -40,8 +43,10 @@ void setup() {
   player.rayon = rayonType();
   player.couleur = couleurs[bulletType];
   
-  Vecteur3D vecteurNul = new Vecteur3D(0 , 0, 0 );
+  //Vecteur3D vecteurNul = new Vecteur3D(0 , 0, 0 );
   //CorpsRigide ground = new CorpsRigide(vecteurNul,30,15,15,0, 0 , vecteurNul);
+  sol = new Plan(new Vecteur3D(0, height, 0), new Vecteur3D(0, -1, 0));
+  contactManager = new ContactManager();
 
   
   
@@ -76,7 +81,7 @@ void mousePressed() {
     bullets.add(corps);
     essais--;
   }
-  else if (mouseButton == RIGHT && essais == 3){
+  else if (mouseButton == RIGHT && essais == essaisMax){
     bulletType = (bulletType+1) % 3;
     player.rayon = rayonType();
     player.couleur = couleurs[bulletType];
@@ -88,9 +93,9 @@ void keyPressed() {
   if (key == ' ') {
     afficherFrame = !afficherFrame;  
   }
-  if ((key == 'r' || key == 'R') && gameOver) {
+  if ((key == 'r' || key == 'R')) {
     score = 0;
-    essais = 3;
+    essais = essaisMax;
     gameOver = false;
     bullets.clear();
     nouvelleCible();
@@ -118,7 +123,7 @@ void nouvelleCible() {
 
 void cibleTouchee() {
   score += 100;
-  essais = 3;
+  essais = essaisMax;
   bullets.clear();
   nouvelleCible();
   aNettoyer = true;
@@ -184,6 +189,8 @@ void draw() {
   for (int i = bullets.size()-1; i>=0; i--){ 
     CorpsRigide c = bullets.get(i);
     c.Update(dt);
+    ContactData data = contactManager.BoxPlanContact(c, sol);
+    contactManager.Resoudre(data, dt);
     c.Display();
     for(int j = 0; j<10; j++){
       Particule p = c.ElemDeMasse.get(j);
@@ -191,7 +198,7 @@ void draw() {
         cibleTouchee();
         break;
       }
-      if (aNettoyer || 0 > p.Position.x || p.Position.x > width || 0 > p.Position.y || p.Position.y > height) {
+      if (aNettoyer || 0 > p.Position.x || p.Position.x > width /*|| 0 > p.Position.y*/ || p.Position.y > height + 200) {
         bullets.remove(i);
         break;
       }
@@ -201,7 +208,7 @@ void draw() {
    }
   }
   
-  OcTree arbre = new OcTree(bullets, new Vecteur3D(0, 0, -600), new Vecteur3D(width, height, 600), 0);
+  OcTree arbre = new OcTree(bullets, new Vecteur3D(0, 0, -500), new Vecteur3D(width, height, 1200), 0);
   ArrayList<CorpsRigide[]> paires = new ArrayList<CorpsRigide[]>();
   arbre.DetectCollision(paires);
   arbre.Display();
