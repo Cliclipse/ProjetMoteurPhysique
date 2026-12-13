@@ -141,7 +141,6 @@ class CorpsRigide{
   }
   
   //Met à jour l'état du corps rigide à partir des forces et torques appliquées
-  //Absolument pas certain que la fct est correcte faut que je vérifie avec le cours
   void Update(float dt){
     Vecteur3D alpha = torqueManager.CurrentJ.InvMat().vM(torqueManager.CurrentTorque);
     //torqueManager.ResetJ();

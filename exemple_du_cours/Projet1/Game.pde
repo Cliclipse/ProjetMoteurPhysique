@@ -1,25 +1,34 @@
+//Ok je vais essayer d'organiser ce giga mess
+
+//Objets de la scène
 ArrayList<CorpsRigide> bullets;
 Particule target;
 Particule player;
-//CorpsRigide ground;
 Plan sol;
+UI ui;
+
+
+//Manager
 ContactManager contactManager;
 
 
+//Configuration du jeu
 int bulletType = 0;
+float damping = 0.99;
+int essaisMax = 10;
+float vxCible, vyCible; // vitesse de la cible (px/s)
+float gravity = 9.8;
+
+
+//Variables de fonctionnement
 float dt; // duree de la frame
 int timeLastFrame; //temps actuel
-float damping = 0.99;
-UI ui;
-float gravity = 9.8;
-float vxCible, vyCible; // vitesse de la cible (px/s)
-
-int score = 0;
-int essaisMax = 10;
-int essais = essaisMax;
 boolean gameOver = false;
 boolean aNettoyer = true;
 boolean afficherFrame = false;
+int score = 0;
+int essais = essaisMax;
+
 
 color[] couleurs = {
   color(255, 220, 0),
@@ -31,30 +40,36 @@ color[] couleurs = {
 float rayonType() {
   return 2*bulletType + 5;
 }
+ 
+ //creation des objets de la scene
+void CreateSceneObject(){
+   bullets = new ArrayList<CorpsRigide>();
+
+  
+  //Vecteur3D vecteurNul = new Vecteur3D(0 , 0, 0 );
+  //CorpsRigide ground = new CorpsRigide(vecteurNul,30,15,15,0, 0 , vecteurNul);
+  sol = new Plan(new Vecteur3D(0, height, 0), new Vecteur3D(0, -1, 0));
+  contactManager = new ContactManager();
+}
+
+void CreateLevel(){
+    player = new Particule(10.0, new Vecteur3D(width*0.5,height*0.5,0), new Vecteur3D(0,0,0));  
+    player.rayon = rayonType();
+    player.couleur = couleurs[bulletType];
+    
+    nouvelleCible();
+}
+
 
 void setup() {
   lancerTests();
   size(1280, 720, P3D);
   noStroke();
   
-  //creation des objets de la scene
-  bullets = new ArrayList<CorpsRigide>();
-  player = new Particule(10.0, new Vecteur3D(width*0.5,height*0.5,0), new Vecteur3D(0,0,0));
-  player.rayon = rayonType();
-  player.couleur = couleurs[bulletType];
-  
-  //Vecteur3D vecteurNul = new Vecteur3D(0 , 0, 0 );
-  //CorpsRigide ground = new CorpsRigide(vecteurNul,30,15,15,0, 0 , vecteurNul);
-  sol = new Plan(new Vecteur3D(0, height, 0), new Vecteur3D(0, -1, 0));
-  contactManager = new ContactManager();
+  CreateSceneObject();
+  CreateLevel();
 
   
-  
-  //creation des objets de la scene
-
-  
-  
-  nouvelleCible();
   timeLastFrame = millis();
   background(102);
   ui = new UI(this);

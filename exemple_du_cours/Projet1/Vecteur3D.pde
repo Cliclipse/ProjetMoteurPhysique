@@ -7,6 +7,12 @@ class Vecteur3D {
     z = tz;
   }
   
+   Vecteur3D(){ // coordonnées mises e float
+    x = 0;
+    y = 0;
+    z = 0;
+  }
+  
   // addition de vecteurs
   void Add(Vecteur3D vector) {
     x += vector.x;
