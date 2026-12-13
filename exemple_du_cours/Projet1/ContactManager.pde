@@ -16,28 +16,6 @@ class ContactManager{
     return contactData;
   }
   
-  /*ContactData BoxBoxContact(CorpsRigide box1, CorpsRigide box2) {
-    ArrayList<Contact> contacts = new ArrayList<Contact>();
-    ArrayList<Plan> plans = box2.GetPlans();
-    boolean collision = true;
-    for (Plan plan : plans ){
-      for (int i = 1; i <= 8; i++) {
-        Vecteur3D Q = box1.ElemDeMasse.get(i).Position;
-        float d = plan.distance(Q);
-        if (d < 0) {
-          collision = true;
-          Vecteur3D R = Q.GetSubstract(plan.vecteurNormal.GetMultiply(d)); // R = Q - d*n
-          contacts.add(new Contact(box1, null, R, plan.vecteurNormal, -d));
-        }
-        collision = collision || (d<0);
-      }
-    }
-    if(collision){
-      ContactData contactData = new ContactData(contacts);
-      return contactData;
-    }
-    return null;
-  }*/
   ContactData BoxBoxContact(CorpsRigide box1, CorpsRigide box2) {
     ArrayList<Contact> contacts = new ArrayList<Contact>();
     ArrayList<Plan> plans = box2.GetPlans();
