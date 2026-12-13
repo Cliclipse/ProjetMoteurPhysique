@@ -6,7 +6,7 @@ Particule target;
 Particule player;
 Plan sol;
 UI ui;
-
+Level level;
 
 //Manager
 ContactManager contactManager;
@@ -41,24 +41,7 @@ float rayonType() {
   return 2*bulletType + 5;
 }
  
- //creation des objets de la scene
-void CreateSceneObject(){
-   bullets = new ArrayList<CorpsRigide>();
 
-  
-  //Vecteur3D vecteurNul = new Vecteur3D(0 , 0, 0 );
-  //CorpsRigide ground = new CorpsRigide(vecteurNul,30,15,15,0, 0 , vecteurNul);
-  sol = new Plan(new Vecteur3D(0, height, 0), new Vecteur3D(0, -1, 0));
-  contactManager = new ContactManager();
-}
-
-void CreateLevel(){
-    player = new Particule(10.0, new Vecteur3D(width*0.5,height*0.5,0), new Vecteur3D(0,0,0));  
-    player.rayon = rayonType();
-    player.couleur = couleurs[bulletType];
-    
-    nouvelleCible();
-}
 
 
 void setup() {
@@ -68,7 +51,6 @@ void setup() {
   
   CreateSceneObject();
   CreateLevel();
-
   
   timeLastFrame = millis();
   background(102);
@@ -196,6 +178,8 @@ void draw() {
   if (target.Position.y < target.rayon)         { target.Position.y = target.rayon;          vyCible =  abs(vyCible); }
   if (target.Position.y > height - target.rayon) { target.Position.y = height - target.rayon; vyCible = -abs(vyCible); }
 
+  level.Display();
+
   player.Position.x = width*0.5;
   player.Position.y = height*0.5;
   player.display();
@@ -237,4 +221,31 @@ void draw() {
   hint(DISABLE_DEPTH_TEST);
   afficherHUD();
   hint(ENABLE_DEPTH_TEST);
+}
+
+
+
+
+
+ //creation des objets de la scene
+void CreateSceneObject(){
+   bullets = new ArrayList<CorpsRigide>();
+
+  
+  //Vecteur3D vecteurNul = new Vecteur3D(0 , 0, 0 );
+  //CorpsRigide ground = new CorpsRigide(vecteurNul,30,15,15,0, 0 , vecteurNul);
+  sol = new Plan(new Vecteur3D(0, height, 0), new Vecteur3D(0, -1, 0));
+  contactManager = new ContactManager();
+}
+
+//Crea de qui est lié au level
+void CreateLevel(){
+    print("creation du level\n");
+    player = new Particule(10.0, new Vecteur3D(width*0.5,height*0.5,0), new Vecteur3D(0,0,0));  
+    player.rayon = rayonType();
+    player.couleur = couleurs[bulletType];
+    
+    level = new Level(1);
+    
+    nouvelleCible();
 }

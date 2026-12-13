@@ -8,7 +8,8 @@ class Level{
   Level(int niveau){
     obstacles = new ArrayList<CorpsRigide>();
     this.niveau = niveau;
-        
+    print("Creation du level ", niveau , "\n");
+
     switch (this.niveau){
       case(1) : 
         createLevel1();
@@ -28,12 +29,18 @@ class Level{
 
     
     public void createLevel1(){
-      Vecteur3D nul = new Vecteur3D();
-      shootingPosition = nul;
-      
-      CorpsRigide barrier = new CorpsRigide(nul, 0.5f , 0.5f , 0.5f , 0f , 0 , nul); 
-      
-      obstacles.add(barrier);
+      shootingPosition = new Vecteur3D(width*0.5, height*0.5, 0);  //Width et height c'est la taille de la fenêtre
+
+     Vecteur3D poshaute = new Vecteur3D(width*0.5 + 150, height*0.3, 0);
+     CorpsRigide barrierhaute = new CorpsRigide(poshaute, 30f, 100f, 15f, 0f, 0, new Vecteur3D(0,0,0));
+     
+     Vecteur3D posbasse= new Vecteur3D(width*0.5 + 150, height*0.7, 0);
+     CorpsRigide barrierbasse = new CorpsRigide(posbasse, 30f, 100f, 15f, 0f, 0, new Vecteur3D(0,0,0));
+
+    
+     obstacles.add(barrierhaute);
+     obstacles.add(barrierbasse);
+
     }
     
     public void createLevel2(){
